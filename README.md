@@ -13,7 +13,8 @@ unityroom だけで公開している作品は、このリポジトリを作ら�
 
 1. このリポジトリの **Use this template → Create a new repository** で作る。
    - Owner: `Shinshu-Electronic-Arts-Production`（自分のアカウントではなく、こちらを選ぶ）
-   - 名前: `game-<作品名>`（英小文字・数字・ハイフン。ブラウザ版の URL になるので後から変えない）
+   - 名前: 自由（作品名など）。ブラウザ版の URL（`…github.io/<リポジトリ名>/`）になるので、英小文字・数字・ハイフンにして、後から変えない
+     - `games` `tags` `authors` `about` `_astro` は作品一覧サイトのページとぶつかるので使えません（ブラウザ版の公開が止まります）
    - **Public** にする（Free プランの Org では、public でないと GitHub Pages が使えません）
 2. ブラウザ版を公開するなら、作ったリポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にする。
    この設定は雛形からコピーされないので、リポジトリごとに必要です。
@@ -64,7 +65,7 @@ GitHub Pages では、圧縮されたファイル用のヘッダー（`Content-E
 `shinshu-electronic-arts-production.github.io` の下にある作品はすべて同じオリジンなので、**localStorage は作品の間で共有されます**。
 
 - Unity の `PlayerPrefs` や `Application.persistentDataPath` は URL のパスごとに分かれるので、通常は気にしなくてかまいません。
-- JavaScript で直接 `localStorage` を使う場合は、キーに作品名を付けてください（例：`game-xxx:save`）。
+- JavaScript で直接 `localStorage` を使う場合は、キーに作品名を付けてください（例：`my-game:save`）。
 
 ## ダウンロード配布
 
