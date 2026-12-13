@@ -33,7 +33,7 @@ unityroom だけで公開している作品は、このリポジトリを作ら�
 4. **Publish release** を押す。
 
 数分後に `https://shinshu-electronic-arts-production.github.io/<リポジトリ名>/` で遊べるようになります。
-進み具合は **Actions** タブの `deploy-web` で確認できます。失敗したときは、そこに理由が表示されます。
+進み具合は **Actions** タブの `deploy-web` で確認できます（Release ごとに 2 回動きます。2 回目が実際の公開です）。失敗したときは、そこに理由が表示されます。
 
 - 更新するときは、同じ手順で新しい Release（`v1.0.1` など）を作ります。URL は変わりません。
 - **Set as a pre-release** にした Release は公開されません。お試し用に使えます。
