@@ -7,15 +7,20 @@ unityroom だけで公開している作品は、このリポジトリを作ら�
 > この README は作品リポジトリを作ったあと、作品の説明に書き換えてかまいません。
 > ただし「ブラウザ版の公開」と「Unity WebGL の設定」の節は、残しておくと後から見返せて便利です。
 
-## 作品リポジトリの作り方（幹部向け）
+## 作品リポジトリの作り方
+
+作者が自分で作ります（SEAP の GitHub Organization のメンバーなら誰でも作れます）。
 
 1. このリポジトリの **Use this template → Create a new repository** で作る。
-   - Owner: `Shinshu-Electronic-Arts-Production`
+   - Owner: `Shinshu-Electronic-Arts-Production`（自分のアカウントではなく、こちらを選ぶ）
    - 名前: `game-<作品名>`（英小文字・数字・ハイフン。ブラウザ版の URL になるので後から変えない）
    - **Public** にする（Free プランの Org では、public でないと GitHub Pages が使えません）
-2. **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にする。
-3. **Settings → Collaborators and teams** で、作者に **Write** を付ける。
-4. 作者に、この README の「ブラウザ版の公開」「ダウンロード配布」の節を案内する。
+2. ブラウザ版を公開するなら、作ったリポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にする。
+   この設定は雛形からコピーされないので、リポジトリごとに必要です。
+3. 共同制作者がいれば、**Settings → Collaborators and teams** でその人に **Write** を付ける。
+
+作ったリポジトリでは、あなたが管理者（Admin）になります。リポジトリの削除や公開範囲の変更もできてしまうので、注意してください。
+分からないことがあれば、幹部に相談してください。
 
 ソースコードを公開したくない作品は、ソースを別の private リポジトリに置き、このリポジトリは配布と公開だけに使ってください。
 
