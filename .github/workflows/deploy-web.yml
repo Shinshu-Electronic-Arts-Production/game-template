@@ -1,0 +1,74 @@
+# Release に添付した web.zip を展開して GitHub Pages（…github.io/<リポジトリ名>/）に公開する。
+# 作者がこのファイルを触る必要はない。使い方は README.md を参照。
+name: deploy-web
+
+on:
+  release:
+    types: [published]
+  # Actions タブから手動で再デプロイする（tag を空にすると最新の Release）
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'デプロイする Release のタグ（空なら最新）'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # プレリリースは公開しない（テスト用の Release に使える）
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    outputs:
+      has_web: ${{ steps.download.outputs.has_web }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+
+      - id: download
+        name: web.zip を取得
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Release の内容は env 経由で渡す（run: に直接埋め込まない）
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          fi
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx 'web.zip'; then
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p web.zip -D "$RUNNER_TEMP"
+            echo "has_web=true" >> "$GITHUB_OUTPUT"
+          else
+            # ダウンロード配布だけの Release。ブラウザ版の公開はしない
+            echo "::notice::Release $TAG に web.zip が無いので、ブラウザ版は公開しません。"
+            echo "has_web=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 展開して確認
+        if: steps.download.outputs.has_web == 'true'
+        run: bash .github/scripts/unpack-web.sh "$RUNNER_TEMP/web.zip" "$RUNNER_TEMP/site"
+
+      - if: steps.download.outputs.has_web == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.has_web == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

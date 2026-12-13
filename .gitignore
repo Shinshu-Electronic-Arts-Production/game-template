@@ -1,0 +1,34 @@
+# ビルド成果物はコミットしない（Release に zip で添付する）
+web.zip
+*-windows.zip
+*-mac.zip
+*-linux.zip
+*-android.zip
+[Bb]uild/
+[Bb]uilds/
+
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.vscode/
+.idea/
+.utmp/
+
+# OS
+.DS_Store
+Thumbs.db
