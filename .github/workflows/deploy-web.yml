@@ -26,7 +26,8 @@ jobs:
   # そのままではデプロイが拒否される。そこで既定のブランチの上で自分自身を workflow_dispatch し直す。
   # （作品リポジトリごとに環境の設定を変えずに済む）
   redispatch:
-    if: github.event_name == 'release' && !github.event.release.prerelease # プレリリースは公開しない
+    # プレリリースは公開しない。雛形（game-template）自身では何もしない
+    if: github.event_name == 'release' && !github.event.release.prerelease && !github.event.repository.is_template
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -38,7 +39,7 @@ jobs:
         run: gh workflow run deploy-web.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH" -f tag="$TAG"
 
   build:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && !github.event.repository.is_template
     runs-on: ubuntu-latest
     outputs:
       has_web: ${{ steps.download.outputs.has_web }}
